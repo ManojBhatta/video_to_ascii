@@ -9,9 +9,5 @@ To generate video, run:
 ``` uv run video_to_ascii.py```  
 **Passed video vs Generated ASCII video**      
 
-<video width="45%" height="100%" controls>
-  <source src="videos/tiger.mp4" type="video/mp4">
-</video>
-<video width="45%" height="100%" controls>
-  <source src="videos/tiger_ascii.mp4" type="video/mp4">
-</video>
+<img src='videos/tiger.gif' width="45%" height="60%">
+<img src='videos/tiger_ascii.gif' width="45%" height="60%">
