@@ -5,15 +5,15 @@ import os
 import cv2
 
 ASCII_CHARS = "@%#*+=-:.  "
-ASCII_CHARS = ASCII_CHARS[: :-1]
+ASCII_CHARS = ASCII_CHARS[::-1]
 
 def resize_and_gray(image:Image, new_width = 200):
     width, height = image.size
     ratio = height / width
     new_height  = int(new_width * ratio * 0.46) # 0.46 acomodates for the font aspect ratio
-    resized_image = image.resize((new_width, new_height))
-    gray_image = resized_image.convert("L")
-    return gray_image
+    image = image.resize((new_width, new_height))
+    image = image.convert("L")
+    return image
 
 def pixel_to_ascii(image:Image):
     image  = np.array(image)
@@ -27,8 +27,8 @@ def pixel_to_ascii(image:Image):
 
 def main():
     # capture video
-    filename="videos/dog.mp4"
-    cap = cv2.VideoCapture(0)
+    filename="videos/tiger.mp4"
+    cap = cv2.VideoCapture(filename)
     if not cap.isOpened():
         print("Error: couldn't open camera.")
         exit()
@@ -62,6 +62,7 @@ def main():
             _ = os.system('cls')  # For Windows
         else:
             _ = os.system('clear') # For Linux/macOS
+
         print(ascii_text)
         time.sleep(duration)
 
